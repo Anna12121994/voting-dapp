@@ -1,0 +1,27 @@
+# secrets
+.env
+**/.env
+!**/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Foundry
+blockchain/cache/
+blockchain/out/
+blockchain/broadcast/
+blockchain/lib/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
