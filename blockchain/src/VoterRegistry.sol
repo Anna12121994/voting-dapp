@@ -7,6 +7,7 @@ contract VoterRegistry {
     address[] private voters;
 
     event VoterRegistered(address indexed voter);
+
     error NotOwner();
     error ZeroAddress();
     error AlreadyRegistered();
@@ -21,9 +22,11 @@ contract VoterRegistry {
         _;
     }
 
+    // Реєструвати учасників може тільки організатор голосування.
     function registerVoter(address voter) external onlyOwner {
         if (voter == address(0)) revert ZeroAddress();
         if (registered[voter]) revert AlreadyRegistered();
+
         registered[voter] = true;
         voters.push(voter);
         emit VoterRegistered(voter);

@@ -1,4 +1,6 @@
 const API = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+
+// Спільна функція для REST-запитів до FastAPI.
 async function request(path, options={}) {
   const res = await fetch(`${API}${path}`, {headers: {'Content-Type':'application/json', ...(options.headers||{})}, ...options});
   if (!res.ok) throw new Error((await res.json().catch(()=>({detail:res.statusText}))).detail || 'API error');

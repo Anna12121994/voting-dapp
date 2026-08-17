@@ -24,7 +24,7 @@ async def upload_document(
                    file_name=file.filename or "upload", file_type=file.content_type or "application/octet-stream",
                    cid=pin["cid"], pinata_file_id=pin["pinata_file_id"], url=pin["url"])
     db.add(doc); db.commit(); db.refresh(doc)
-    add_log(db, "DOCUMENT_UPLOADED", "document", doc.id, uploader_id, f"cid={doc.cid}")
+    add_log(db, "UPLOADED", "document", doc.id, uploader_id, f"cid={doc.cid}")
     return doc
 
 @router.get("/election/{election_id}", response_model=list[DocumentOut])
@@ -34,7 +34,7 @@ def election_documents(election_id: int, db: Session = Depends(get_db)):
 @router.get("/{document_id}", response_model=DocumentOut)
 def get_document(document_id: int, db: Session = Depends(get_db)):
     doc = db.get(Document, document_id)
-    if not doc: raise HTTPException(404, "Document not found")
+    if not doc: raise HTTPException(404, " not found")
     return doc
 
 @router.get("", response_model=list[DocumentOut])

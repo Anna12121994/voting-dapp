@@ -9,13 +9,21 @@ contract VotingTest is Test {
     address organizer = address(0xA11CE);
     address alice = address(0xB0B);
     address bob = address(0xCAFE);
+
     VoterRegistry registry;
     Voting voting;
 
     function setUp() public {
         vm.startPrank(organizer);
         registry = new VoterRegistry(organizer);
-        voting = new Voting(organizer, address(registry), "Student Council", "Demo election", uint64(block.timestamp + 1 days));
+        voting = new Voting(
+            organizer,
+            address(registry),
+            "Student Council",
+            "Demo election",
+            uint64(block.timestamp + 1 days)
+        );
+
         registry.registerVoter(alice);
         registry.registerVoter(bob);
         voting.addCandidate("Anna", "bafy-anna");
@@ -26,6 +34,7 @@ contract VotingTest is Test {
     function testRegisteredUserCanVoteOnce() public {
         vm.prank(alice);
         voting.vote(0);
+
         assertTrue(voting.hasVoted(alice));
         assertEq(voting.getCandidates()[0].voteCount, 1);
 
@@ -41,8 +50,12 @@ contract VotingTest is Test {
     }
 
     function testWinner() public {
-        vm.prank(alice); voting.vote(1);
-        vm.prank(bob); voting.vote(1);
+        vm.prank(alice);
+        voting.vote(1);
+
+        vm.prank(bob);
+        voting.vote(1);
+
         Voting.Candidate memory winner = voting.getWinner();
         assertEq(winner.id, 1);
         assertEq(winner.voteCount, 2);

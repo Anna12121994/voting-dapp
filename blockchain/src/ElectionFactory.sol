@@ -14,14 +14,23 @@ contract ElectionFactory {
     }
 
     ElectionInfo[] private elections;
-    event ElectionCreated(uint256 indexed electionId, address indexed voting, address indexed registry, address organizer, string title);
 
+    event ElectionCreated(
+        uint256 indexed electionId,
+        address indexed voting,
+        address indexed registry,
+        address organizer,
+        string title
+    );
+
+    // Створення нового голосування та окремого реєстру виборців.
     function createElection(string calldata title, string calldata description, uint64 endTime)
         external
         returns (address votingAddress, address registryAddress)
     {
         VoterRegistry registry = new VoterRegistry(msg.sender);
         Voting voting = new Voting(msg.sender, address(registry), title, description, endTime);
+
         elections.push(ElectionInfo({
             voting: address(voting),
             registry: address(registry),
@@ -29,6 +38,7 @@ contract ElectionFactory {
             title: title,
             createdAt: uint64(block.timestamp)
         }));
+
         emit ElectionCreated(elections.length - 1, address(voting), address(registry), msg.sender, title);
         return (address(voting), address(registry));
     }

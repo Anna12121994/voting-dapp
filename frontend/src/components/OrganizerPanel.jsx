@@ -10,16 +10,20 @@ export default function OrganizerPanel({ election, signer, onChanged }) {
   const [regulation, setRegulation] = useState(null);
   const [message, setMessage] = useState('');
 
+  // Завантаження файлу через backend у Pinata/IPFS.
   async function upload(file, candidateId) {
     if (!file) return null;
     const form = new FormData();
     form.append('file', file);
     form.append('election_id', election.id);
-    if (candidateId) form.append('candidate_id', candidateId);
+    if (candidateId !== null && candidateId !== undefined) {
+      form.append('candidate_id', candidateId);
+    }
     const doc = await api.upload(form);
     return doc.cid;
   }
 
+  // Кандидат спочатку зберігається в БД, потім додається у смарт-контракт.
   async function addCandidate(e) {
     e.preventDefault();
     try {
@@ -38,6 +42,7 @@ export default function OrganizerPanel({ election, signer, onChanged }) {
     } catch (err) { setMessage(err.shortMessage || err.message); }
   }
 
+  // Реєстрація адреси виборця у VoterRegistry.
   async function registerVoter(e) {
     e.preventDefault();
     try {
@@ -56,6 +61,7 @@ export default function OrganizerPanel({ election, signer, onChanged }) {
     } catch(err) { setMessage(err.message); }
   }
 
+  // Дострокове завершення голосування організатором.
   async function finish() {
     try {
       const contract = votingContract(election.contract_address, signer);

@@ -8,6 +8,7 @@ settings = get_settings()
 app = FastAPI(title="Voting DApp API", version="1.0.0", description="REST API for Voting DApp metadata, audit logs and Pinata/IPFS uploads")
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origin_list, allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
+# Створення таблиць під час запуску бекенду
 @app.on_event("startup")
 def startup():
     Base.metadata.create_all(bind=engine)

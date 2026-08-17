@@ -8,13 +8,17 @@ export const votingAbi = [
   "function vote(uint256 candidateId)",
   "function forceEndElection()",
   "function endElection()",
-  "function getCandidates() view returns ((uint256 id,string name,string metadataCid,uint256 voteCount)[]) Candidate[]",
-  "function getWinner() view returns ((uint256 id,string name,string metadataCid,uint256 voteCount) Candidate)",
+  "function getCandidates() view returns ((uint256 id,string name,string metadataCid,uint256 voteCount)[])",
+  "function getResults() view returns ((uint256 id,string name,string metadataCid,uint256 voteCount)[])",
+  "function getWinner() view returns ((uint256 id,string name,string metadataCid,uint256 voteCount))",
+  "function candidateCount() view returns (uint256)",
   "function hasVoted(address) view returns (bool)",
   "function organizer() view returns (address)",
   "function endTime() view returns (uint64)",
-  "function ended() view returns (bool)"
+  "function ended() view returns (bool)",
+  "function isOpen() view returns (bool)"
 ];
+
 export const registryAbi = [
   "function registerVoter(address voter)",
   "function isRegistered(address voter) view returns (bool)",

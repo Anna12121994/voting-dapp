@@ -6,6 +6,7 @@ settings = get_settings()
 UPLOAD_URL = "https://uploads.pinata.cloud/v3/files"
 
 
+# Завантаження файлів у Pinata/IPFS
 async def upload_to_pinata(file: UploadFile) -> dict:
     if not settings.pinata_jwt:
         raise HTTPException(status_code=503, detail="PINATA_JWT is not configured on the server")

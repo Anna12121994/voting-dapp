@@ -46,6 +46,7 @@ contract Voting {
     ) {
         require(organizer_ != address(0) && registry_ != address(0), "zero address");
         require(endTime_ > block.timestamp, "endTime must be future");
+
         organizer = organizer_;
         registry = IVoterRegistry(registry_);
         title = title_;
@@ -65,11 +66,13 @@ contract Voting {
 
     function addCandidate(string calldata name, string calldata metadataCid) external onlyOrganizer whenOpen {
         if (bytes(name).length == 0) revert EmptyCandidateName();
+
         uint256 id = candidates.length;
         candidates.push(Candidate({id: id, name: name, metadataCid: metadataCid, voteCount: 0}));
         emit CandidateAdded(id, name, metadataCid);
     }
 
+    // Один зареєстрований гаманець може проголосувати лише один раз.
     function vote(uint256 candidateId) external whenOpen {
         if (!registry.isRegistered(msg.sender)) revert NotRegistered();
         if (hasVoted[msg.sender]) revert AlreadyVoted();
@@ -85,17 +88,20 @@ contract Voting {
         if (ended) revert ElectionClosed();
         if (block.timestamp < endTime) revert ElectionStillOpen();
         if (candidates.length == 0) revert NoCandidates();
+
         ended = true;
-        Candidate memory w = _winner();
-        emit ElectionEnded(w.id, w.name, w.voteCount);
+        Candidate memory winner = _winner();
+        emit ElectionEnded(winner.id, winner.name, winner.voteCount);
     }
 
+    // Дострокове завершення голосування організатором.
     function forceEndElection() external onlyOrganizer {
         if (ended) revert ElectionClosed();
         if (candidates.length == 0) revert NoCandidates();
+
         ended = true;
-        Candidate memory w = _winner();
-        emit ElectionEnded(w.id, w.name, w.voteCount);
+        Candidate memory winner = _winner();
+        emit ElectionEnded(winner.id, winner.name, winner.voteCount);
     }
 
     function getCandidates() external view returns (Candidate[] memory) {
@@ -121,9 +127,13 @@ contract Voting {
 
     function _winner() internal view returns (Candidate memory) {
         Candidate memory best = candidates[0];
+
         for (uint256 i = 1; i < candidates.length; i++) {
-            if (candidates[i].voteCount > best.voteCount) best = candidates[i];
+            if (candidates[i].voteCount > best.voteCount) {
+                best = candidates[i];
+            }
         }
+
         return best;
     }
 }

@@ -1,4 +1,6 @@
 from functools import lru_cache
+
+# Налаштування застосунку з файлу .env
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
