@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .config import get_settings
 from .database import Base, engine
-from .routers import activity, candidates, documents, elections, users, votes
+from .routers import activity, candidates, documents, elections, users, votes, verifications
 
 settings = get_settings()
 app = FastAPI(title="Voting DApp API", version="1.0.0", description="REST API for Voting DApp metadata, audit logs and Pinata/IPFS uploads")
@@ -17,5 +17,13 @@ def startup():
 def health():
     return {"status": "ok", "service": "voting-dapp-backend"}
 
-for router in (users.router, elections.router, candidates.router, votes.router, documents.router, activity.router):
+for router in (
+    users.router,
+    elections.router,
+    candidates.router,
+    votes.router,
+    documents.router,
+    activity.router,
+    verifications.router,
+):
     app.include_router(router, prefix="/api")

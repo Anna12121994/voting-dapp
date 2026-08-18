@@ -137,3 +137,29 @@ class ActivityOut(ORMModel):
     entity_id: int | None
     details: str
     created_at: datetime
+class VerificationCreate(BaseModel):
+    user_id: int
+    election_id: int
+
+
+class VerificationReview(BaseModel):
+    reviewer_id: int
+    registration_tx_hash: str | None = Field(default=None, min_length=10, max_length=66)
+
+
+class VerificationReject(BaseModel):
+    reviewer_id: int
+    rejection_reason: str = Field(min_length=3, max_length=500)
+
+
+class VerificationOut(ORMModel):
+    id: int
+    user_id: int
+    election_id: int
+    passport_file: str
+    status: str
+    submitted_at: datetime
+    reviewed_at: datetime | None
+    reviewed_by: int | None
+    rejection_reason: str | None
+    registration_tx_hash: str | None
